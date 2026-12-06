@@ -118,5 +118,5 @@ flowchart TB
 | :--- | :--- |
 | [`./infrastructure/`](./infrastructure/README.md) | Hardware inventory, network topology, VLAN allocation, and Proxmox VE configuration notes |
 | [`./writeups/`](./writeups/README.md) | Technical lab reports, CTF walkthroughs (planned), and custom security projects (planned) |
-| [`./scripts/`](./scripts/README.md) | Bash and Python automation utilities |
+| [`./scripts/`](./scripts/README.md) | 3 ready-to-use Bash &amp; Python automation utilities (healthcheck, Docker/Wazuh maintenance, Suricata parser) |
 | [`./assets/`](./assets/README.md) | Sanitized screenshots, rack photos, and architecture diagrams |
