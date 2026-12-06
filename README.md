@@ -14,7 +14,6 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
-[![DevSecOps Security](https://github.com/marwane14/Homelab-Experiments/actions/workflows/devsecops-security.yml/badge.svg)](https://github.com/marwane14/Homelab-Experiments/actions/workflows/devsecops-security.yml)
 
 </div>
 
@@ -96,7 +95,6 @@ flowchart TB
 | **04** | [Proxmox VE Automated TLS via Cloudflare](./writeups/Homelab-Experiments/04-Proxmox-ACME-TLS-Cloudflare/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Proxmox VE` `ACME` `Cloudflare` | Automated Let's Encrypt DNS-01 TLS certificates for Proxmox with zero open WAN ports. |
 | **05** | [Proxmox LXC Automation with Terraform](./writeups/Homelab-Experiments/05-Terraform-Proxmox-LXC/README.md) | ![WIP](https://img.shields.io/badge/Status-Phase_1_Done-yellow?style=flat-square) | `Terraform` `Proxmox API` `LXC` | Declarative unprivileged Ubuntu 22.04 LXC setup with strict TLS; Phase 2 awaiting API token. |
 | **06** | [Wazuh SIEM + OPNsense &amp; Suricata Integration](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Wazuh` `OpenSearch` `Suricata` `Docker` | Containerized SIEM ingesting OPNsense &amp; Suricata logs; full PKI, disk, and `tcpdump` debug. |
-| **07** | [DevSecOps CI/CD Pipeline &amp; K3s IaC Blueprints](./writeups/Homelab-Experiments/07-DevSecOps-CI-CD-Trivy-Checkov-IaC-Blueprints/README.md) | ![CI Active](https://img.shields.io/badge/CI_Active_%C2%B7_Blueprint-blue?style=flat-square) | `GitHub Actions` `Trivy` `Checkov` `Terraform` | Automated Shift-Left security scanning (active) + 16 GB K3s Terraform/Ansible blueprints (not deployed yet). |
 
 ---
 
@@ -108,7 +106,7 @@ flowchart TB
 | Phase | Stack | Status | Deliverables |
 | :---: | :--- | :---: | :--- |
 | **1** | **Terraform + Ansible + K3s** | ![Blueprint](https://img.shields.io/badge/Blueprint-Not_Deployed-lightgrey?style=flat-square) | [Terraform K3s Cluster](./infrastructure/terraform/k3s-cluster/README.md) · [Ansible Hardening &amp; K3s](./infrastructure/ansible/README.md) |
-| **2** | **GitHub Actions (Trivy + Checkov)** | ![Active](https://img.shields.io/badge/CI%2FCD-Active-brightgreen?style=flat-square) | [DevSecOps Security Pipeline](./.github/workflows/devsecops-security.yml) |
+| **2** | **CI/CD Security Scanning (Trivy + Checkov)** | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) | Automated IaC &amp; secret scanning pipeline |
 | **3** | **ArgoCD GitOps + App + NetworkPolicies** | ![Next](https://img.shields.io/badge/Status-Next-yellow?style=flat-square) | Helm/K8s manifests, TLS Ingress, pod-level Zero-Trust isolation |
 | **4** | **K3s Telemetry → Wazuh + Python Anomaly Script** | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) | Automated log anomaly detection &amp; SIEM alerting |
 
