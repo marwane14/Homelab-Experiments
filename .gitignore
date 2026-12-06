@@ -250,3 +250,8 @@ config.xml
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+
+# Kubernetes & Ansible
+kubeconfig*
+*.kubeconfig
+*.retry

@@ -1,0 +1,83 @@
+name: DevSecOps Security & IaC Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-security-scan:
+    name: Trivy (Misconfig & Secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: misconfig,secret
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+
+  checkov-iac-audit:
+    name: Checkov (Terraform & Ansible)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Checkov IaC audit
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infrastructure
+          framework: terraform,ansible
+          soft_fail: false
+
+  terraform-validate:
+    name: Terraform fmt & validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive infrastructure/terraform
+
+      - name: Initialize & validate K3s cluster
+        run: |
+          terraform -chdir=infrastructure/terraform/k3s-cluster init -backend=false
+          terraform -chdir=infrastructure/terraform/k3s-cluster validate
+
+  ansible-syntax-check:
+    name: Ansible syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible & collections
+        run: |
+          pip install --no-cache-dir ansible-core
+          ansible-galaxy collection install -r infrastructure/ansible/requirements.yml
+
+      - name: Run playbook syntax check
+        run: |
+          cd infrastructure/ansible
+          ansible-playbook --syntax-check playbooks/site.yml

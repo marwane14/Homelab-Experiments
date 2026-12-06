@@ -1,0 +1,135 @@
+---
+- name: Update apt cache and upgrade packages
+  ansible.builtin.apt:
+    update_cache: true
+    upgrade: safe
+    cache_valid_time: 3600
+
+- name: Install baseline security and K3s prerequisite packages
+  ansible.builtin.apt:
+    name:
+      - ufw
+      - curl
+      - gnupg
+      - ca-certificates
+      - fail2ban
+      - open-iscsi
+      - qemu-guest-agent
+    state: present
+
+- name: Disable swap immediately for Kubernetes
+  ansible.builtin.command: swapoff -a
+  changed_when: false
+
+- name: Remove swap entries from /etc/fstab
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '^([^#].*\sswap\s.*)$'
+    replace: '# \1'
+
+- name: Ensure required kernel modules are loaded on boot
+  ansible.builtin.copy:
+    dest: /etc/modules-load.d/k3s.conf
+    content: |
+      overlay
+      br_netfilter
+    mode: "0644"
+
+- name: Load overlay and br_netfilter kernel modules
+  ansible.builtin.command: "modprobe {{ item }}"
+  loop:
+    - overlay
+    - br_netfilter
+  changed_when: false
+
+- name: Apply Kubernetes and network hardening sysctl parameters
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/99-k3s-hardening.conf
+    reload: true
+  loop:
+    - { key: "net.ipv4.ip_forward", value: "1" }
+    - { key: "net.bridge.bridge-nf-call-iptables", value: "1" }
+    - { key: "net.bridge.bridge-nf-call-ip6tables", value: "1" }
+    - { key: "net.ipv4.conf.all.rp_filter", value: "1" }
+    - { key: "net.ipv4.conf.all.accept_redirects", value: "0" }
+    - { key: "net.ipv4.conf.all.send_redirects", value: "0" }
+
+- name: Harden SSH daemon configuration
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/99-hardening.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      PubkeyAuthentication yes
+      X11Forwarding no
+      MaxAuthTries 3
+    mode: "0600"
+  notify: Restart ssh
+
+- name: Set UFW default incoming policy to deny
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Set UFW default outgoing policy to allow
+  community.general.ufw:
+    direction: outgoing
+    policy: allow
+
+- name: Allow SSH from VLAN_SERVEURS
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    src: "{{ vlan_servers_cidr }}"
+
+- name: Allow Kubernetes API (6443/TCP) on master
+  community.general.ufw:
+    rule: allow
+    port: "6443"
+    proto: tcp
+  when: inventory_hostname in groups['k3s_master']
+
+- name: Allow Kubelet metrics (10250/TCP) within VLAN_SERVEURS
+  community.general.ufw:
+    rule: allow
+    port: "10250"
+    proto: tcp
+    src: "{{ vlan_servers_cidr }}"
+
+- name: Allow Flannel VXLAN (8472/UDP) within VLAN_SERVEURS
+  community.general.ufw:
+    rule: allow
+    port: "8472"
+    proto: udp
+    src: "{{ vlan_servers_cidr }}"
+
+- name: Allow HTTP/HTTPS Ingress within VLAN_SERVEURS
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+    src: "{{ vlan_servers_cidr }}"
+  loop:
+    - "80"
+    - "443"
+
+- name: Allow K3s pod and service CIDRs
+  community.general.ufw:
+    rule: allow
+    src: "{{ item }}"
+  loop:
+    - "10.42.0.0/16"
+    - "10.43.0.0/16"
+
+- name: Enable UFW firewall
+  community.general.ufw:
+    state: enabled
+
+- name: Ensure fail2ban is enabled and running
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true

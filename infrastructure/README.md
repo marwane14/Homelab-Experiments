@@ -27,6 +27,8 @@ Foundational hardware, network segmentation, and virtualization layers powering 
 | :--- | :--- |
 | [`./networks/`](./networks/README.md) | VLAN allocation table, Mermaid topology, and OPNsense dashboard telemetry |
 | [`./proxmox-configs/`](./proxmox-configs/README.md) | Proxmox VE 8.x management plane, bridge (`vmbr0`), ACME TLS, and IaC target notes |
+| [`./terraform/k3s-cluster/`](./terraform/k3s-cluster/README.md) | Terraform (`bpg/proxmox`) provisioning for 3 Debian 12 K3s VMs (16 GB host-sized) |
+| [`./ansible/`](./ansible/README.md) | Ansible roles for OS/SSH/UFW hardening, K3s cluster setup, and Wazuh enrollment |
 
 ---
 [← Back to Repository Root](../README.md)

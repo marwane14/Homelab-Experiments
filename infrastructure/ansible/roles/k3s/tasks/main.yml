@@ -1,0 +1,52 @@
+---
+- name: Download official K3s installer script
+  ansible.builtin.get_url:
+    url: https://get.k3s.io
+    dest: /tmp/install-k3s.sh
+    mode: "0700"
+    validate_certs: true
+
+- name: Install K3s server on master node
+  ansible.builtin.command: >
+    /tmp/install-k3s.sh server
+    --tls-san {{ ansible_host }}
+    --write-kubeconfig-mode 0640
+  environment:
+    INSTALL_K3S_VERSION: "{{ k3s_version }}"
+  args:
+    creates: /usr/local/bin/k3s
+  when: inventory_hostname in groups['k3s_master']
+
+- name: Read K3s node token from master
+  ansible.builtin.slurp:
+    src: /var/lib/rancher/k3s/server/node-token
+  register: k3s_node_token_raw
+  when: inventory_hostname in groups['k3s_master']
+  no_log: true
+
+- name: Fetch kubeconfig from master to local workstation
+  ansible.builtin.fetch:
+    src: /etc/rancher/k3s/k3s.yaml
+    dest: "{{ lookup('env', 'HOME') }}/.kube/homelab-k3s.yaml"
+    flat: true
+  when: inventory_hostname in groups['k3s_master']
+
+- name: Rewrite kubeconfig server address to master IP
+  ansible.builtin.replace:
+    path: "{{ lookup('env', 'HOME') }}/.kube/homelab-k3s.yaml"
+    regexp: "127\\.0\\.0\\.1"
+    replace: "{{ hostvars[groups['k3s_master'][0]]['ansible_host'] }}"
+  delegate_to: localhost
+  become: false
+  when: inventory_hostname in groups['k3s_master']
+
+- name: Join K3s worker nodes to the cluster
+  ansible.builtin.command: /tmp/install-k3s.sh agent
+  environment:
+    INSTALL_K3S_VERSION: "{{ k3s_version }}"
+    K3S_URL: "https://{{ hostvars[groups['k3s_master'][0]]['ansible_host'] }}:6443"
+    K3S_TOKEN: "{{ hostvars[groups['k3s_master'][0]]['k3s_node_token_raw']['content'] | b64decode | trim }}"
+  args:
+    creates: /usr/local/bin/k3s-agent-uninstall.sh
+  when: inventory_hostname in groups['k3s_workers']
+  no_log: true
