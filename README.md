@@ -96,6 +96,7 @@ flowchart TB
 | **04** | [Proxmox VE Automated TLS via Cloudflare](./writeups/Homelab-Experiments/04-Proxmox-ACME-TLS-Cloudflare/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Proxmox VE` `ACME` `Cloudflare` | Automated Let's Encrypt DNS-01 TLS certificates for Proxmox with zero open WAN ports. |
 | **05** | [Proxmox LXC Automation with Terraform](./writeups/Homelab-Experiments/05-Terraform-Proxmox-LXC/README.md) | ![WIP](https://img.shields.io/badge/Status-Phase_1_Done-yellow?style=flat-square) | `Terraform` `Proxmox API` `LXC` | Declarative unprivileged Ubuntu 22.04 LXC setup with strict TLS; Phase 2 awaiting API token. |
 | **06** | [Wazuh SIEM + OPNsense &amp; Suricata Integration](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Wazuh` `OpenSearch` `Suricata` `Docker` | Containerized SIEM ingesting OPNsense &amp; Suricata logs; full PKI, disk, and `tcpdump` debug. |
+| **07** | [DevSecOps CI/CD Pipeline &amp; K3s IaC Blueprints](./writeups/Homelab-Experiments/07-DevSecOps-CI-CD-Trivy-Checkov-IaC-Blueprints/README.md) | ![CI Active](https://img.shields.io/badge/CI_Active_%C2%B7_Blueprint-blue?style=flat-square) | `GitHub Actions` `Trivy` `Checkov` `Terraform` | Automated Shift-Left security scanning (active) + 16 GB K3s Terraform/Ansible blueprints (not deployed yet). |
 
 ---
 
