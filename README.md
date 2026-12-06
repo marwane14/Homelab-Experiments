@@ -11,8 +11,6 @@
 ![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white)
 ![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=for-the-badge&logo=tailscale&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
-![K3s](https://img.shields.io/badge/K3s-FFC61C?style=for-the-badge&logo=k3s&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
@@ -53,7 +51,7 @@
 
 ---
 
-## 🎯 What I Practice & Learn
+## 🎯 What Is Live & Practiced Today
 
 | Domain | Stack &amp; Tools | Practical Skills &amp; MITRE ATT&amp;CK Alignment | Lab |
 | :--- | :--- | :--- | :--- |
@@ -103,9 +101,12 @@ flowchart TB
 
 ## 🚀 DevSecOps & Cloud-Native Roadmap
 
+> [!NOTE]
+> Everything above is live in my homelab today. The roadmap below tracks my next learning phases — the Terraform K3s and Ansible blueprints under `infrastructure/` are drafted for upcoming deployment and not yet running on Proxmox.
+
 | Phase | Stack | Status | Deliverables |
 | :---: | :--- | :---: | :--- |
-| **1** | **Terraform + Ansible + K3s** | ![Ready](https://img.shields.io/badge/Code-Ready-blue?style=flat-square) | [Terraform K3s Cluster](./infrastructure/terraform/k3s-cluster/README.md) · [Ansible Hardening &amp; K3s](./infrastructure/ansible/README.md) |
+| **1** | **Terraform + Ansible + K3s** | ![Blueprint](https://img.shields.io/badge/Blueprint-Not_Deployed-lightgrey?style=flat-square) | [Terraform K3s Cluster](./infrastructure/terraform/k3s-cluster/README.md) · [Ansible Hardening &amp; K3s](./infrastructure/ansible/README.md) |
 | **2** | **GitHub Actions (Trivy + Checkov)** | ![Active](https://img.shields.io/badge/CI%2FCD-Active-brightgreen?style=flat-square) | [DevSecOps Security Pipeline](./.github/workflows/devsecops-security.yml) |
 | **3** | **ArgoCD GitOps + App + NetworkPolicies** | ![Next](https://img.shields.io/badge/Status-Next-yellow?style=flat-square) | Helm/K8s manifests, TLS Ingress, pod-level Zero-Trust isolation |
 | **4** | **K3s Telemetry → Wazuh + Python Anomaly Script** | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) | Automated log anomaly detection &amp; SIEM alerting |

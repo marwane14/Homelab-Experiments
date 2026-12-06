@@ -4,6 +4,9 @@
 ![K3s](https://img.shields.io/badge/K3s-v1.31.4-FFC61C?style=flat-square&logo=k3s&logoColor=black)
 ![Wazuh](https://img.shields.io/badge/Wazuh_Agent-Auto_Enrolled-005571?style=flat-square)
 
+> [!NOTE]
+> **Status: Upcoming Blueprint** — Drafted for my next lab phase (not yet executed on live VMs).
+
 Automated post-provisioning pipeline for the 3 Debian 12 K3s nodes created by [Terraform](../terraform/k3s-cluster/README.md).
 
 ---

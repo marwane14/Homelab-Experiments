@@ -3,6 +3,9 @@
 ![Provider](https://img.shields.io/badge/Provider-bpg%2Fproxmox_%7E%3E_0.66-7B42BC?style=flat-square)
 ![Security](https://img.shields.io/badge/TLS-Strict_Verification-brightgreen?style=flat-square)
 
+> [!NOTE]
+> **Status: Upcoming Blueprint** — Drafted for my next lab phase (not yet deployed on Proxmox).
+
 Declarative provisioning of a lightweight **3-node K3s cluster** (`1 Master + 2 Workers`) on `VLAN_SERVEURS` (`192.168.10.0/24`), sized to fit comfortably alongside the Wazuh SIEM VM on a **16 GB RAM** Proxmox Mini PC.
 
 ---
