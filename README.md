@@ -34,6 +34,18 @@
       <sub><b>OPNsense Live Telemetry:</b> Segmented VLANs (<code>VLAN_SERVEURS</code>, <code>VLAN_PERSONNEL</code>, <code>LAN</code>, <code>WAN</code>) &amp; firewall policy stats</sub>
     </td>
   </tr>
+  <tr>
+    <td width="45%" align="center">
+      <img src="./assets/wazuh-discover-opnsense-logs.jpg" alt="Wazuh SIEM Live Ingestion" width="100%"/>
+      <br/>
+      <sub><b>Wazuh SIEM Live Ingestion:</b> OPNsense <code>filterlog</code> &amp; File Integrity Monitoring (<code>syscheck</code>) events</sub>
+    </td>
+    <td width="55%" align="center">
+      <img src="./assets/opnsense-wazuh-agent-config.png" alt="OPNsense Wazuh Agent Configuration" width="100%"/>
+      <br/>
+      <sub><b>OPNsense ↔ Wazuh Agent (<code>TCP/1514</code>):</b> Suricata IDS event forwarding to SIEM</sub>
+    </td>
+  </tr>
 </table>
 
 ---

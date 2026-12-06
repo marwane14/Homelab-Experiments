@@ -7,9 +7,15 @@
 
 > [!NOTE]
 > **TL;DR & Skills Demonstrated**
-> - Deployed a containerized **Wazuh SIEM** single-node stack (`Manager`, `OpenSearch Indexer`, `Dashboard`) via Docker Compose on an Ubuntu VM.
-> - Integrated **OPNsense + Suricata IDS** using **Wazuh Agent `v4.14.9`**, **Syslog (`UDP/514`)**, and **`eve.json`** log collection.
+> - Deployed a containerized **Wazuh SIEM** single-node stack (`Manager`, `OpenSearch Indexer`, `Dashboard`) via Docker Compose on an Ubuntu VM (`192.168.10.16`).
+> - Integrated **OPNsense + Suricata IDS** using **Wazuh Agent `v4.14.9`** (`TCP/1514`), **Syslog (`UDP/514`)**, and **`eve.json`** log collection.
 > - Resolved **5 production-grade issues** layer by layer: OpenSearch disk watermarks, internal PKI/TLS chain mismatch, agent version mismatch, broken symlinks, and `tcpdump` packet-level ingestion debugging.
+
+<div align="center">
+  <img src="../../../assets/wazuh-endpoints-opnsense-active.png" alt="Wazuh Endpoints OPNsense Active" width="95%"/>
+  <br/>
+  <sub><i>Wazuh Endpoints — <code>OPNsense.interne</code> (FreeBSD 15.1-RELEASE-p7, <code>192.168.10.1</code>) registered and <code>Active</code></i></sub>
+</div>
 
 ---
 
@@ -31,7 +37,7 @@ flowchart LR
 
     FW -->|"Syslog UDP/514"| MGR
     SUR -->|"eve.json"| AGT
-    AGT -->|"Encrypted Agent Channel"| MGR
+    AGT -->|"Agent Channel TCP/1514"| MGR
     MGR -->|"Verified TLS"| IDX
     IDX -->|"Verified TLS (wazuh.indexer)"| DSH
 ```
@@ -54,10 +60,37 @@ flowchart LR
 
 | Component | Details |
 | :--- | :--- |
-| **SIEM Host** | Ubuntu VM (`VLAN_SERVEURS`) running Docker &amp; Docker Compose |
+| **SIEM Host** | Ubuntu VM (`192.168.10.16` on `VLAN_SERVEURS`) running Docker &amp; Docker Compose |
 | **SIEM Stack** | Wazuh Single-Node `v4.14.9` (Manager, OpenSearch Indexer, Dashboard) |
-| **Perimeter Sensor** | Protectli Vault — OPNsense + Suricata IDS |
-| **Agent &amp; Protocols** | Wazuh Agent `v4.14.9`, Syslog (`UDP/514`), Suricata `eve.json` |
+| **Perimeter Sensor** | Protectli Vault — OPNsense (`OPNsense.interne`) + Suricata IDS |
+| **Agent &amp; Protocols** | Wazuh Agent `v4.14.9` (`TCP/1514`), Syslog (`UDP/514`), Suricata `eve.json` |
+
+---
+
+## 📸 Live Evidence & Configuration
+
+<div align="center">
+  <img src="../../../assets/wazuh-discover-opnsense-logs.jpg" alt="Wazuh Discover OPNsense Logs" width="95%"/>
+  <br/>
+  <sub><i>Wazuh Discover — Live ingestion of OPNsense <code>filterlog</code> (<code>pf</code> decoder) and File Integrity Monitoring (<code>syscheck</code>) events</i></sub>
+</div>
+
+<br/>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="../../../assets/opnsense-wazuh-agent-config.png" alt="OPNsense Wazuh Agent Config" width="100%"/>
+      <br/>
+      <sub><b>OPNsense Wazuh Agent:</b> Manager <code>192.168.10.16:1514</code> (TCP) &amp; Suricata IDS enabled</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="../../../assets/opnsense-wazuh-ossec-logs.jpg" alt="OPNsense ossec.log Recovery" width="100%"/>
+      <br/>
+      <sub><b>Agent Recovery (<code>ossec.log</code>):</b> <code>ERROR 1216</code> → <code>INFO 4102 Connected</code> → FIM &amp; rootcheck complete</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
