@@ -1,43 +1,98 @@
-# Project: Proxmox LXC Infrastructure Automation with Terraform (Part 1: Pre-Deployment & Auth Setup)
-**Date:** November 8, 2026 | **Category:** Infrastructure as Code & Security | **MITRE Tactic:** Resource Development (TA0042) / T1078
+# 🏗️ Lab 05 — Proxmox LXC Automation with Terraform (Phase 1)
 
-## 1. Objective
-Document Phase 1 of the Proxmox LXC container automation project using Terraform. This phase covers host environment preparation, provider authentication setup, declarative code structure, and initial validation prior to actual infrastructure deployment (`terraform apply`).
+![Category](https://img.shields.io/badge/Category-Infrastructure_as_Code-blue?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Phase_1_Done_%C2%B7_Phase_2_Pending-yellow?style=flat-square)
+![MITRE](https://img.shields.io/badge/MITRE_ATT%26CK-TA0042_%2F_T1078-red?style=flat-square)
+![Date](https://img.shields.io/badge/Date-2026--11--08-lightgrey?style=flat-square)
 
-## 🛠2. Environment & Tools
-* **Host Machine:** `docker-dashboard` VM (Debian/Ubuntu OS)
-* **IaC Engine:** Terraform (installed via official HashiCorp GPG keyring: `hashicorp-archive-keyring.gpg`)
-* **Working Directory:** `~/terraform-proxmox`
-* **Target Hypervisor Endpoint:** `https://pve.marwane-eljaafari.fr:8006/api2/json`
-* **Terraform Provider:** `telmate/proxmox` (version `3.0.1-rc6`)
-* **TLS Security Profile:** Enforced TLS verification with valid Let's Encrypt certificate (`insecure = false` / explicit omission of `pm_tls_insecure = true` to mitigate MITM attacks).
+> [!NOTE]
+> **TL;DR & Skills Demonstrated**
+> - Bootstrapped a **Terraform** workspace (`telmate/proxmox v3.0.1-rc6`) targeting Proxmox VE with **strict TLS verification** (no `pm_tls_insecure`).
+> - Defined an **unprivileged** Ubuntu 22.04 LXC container (`ct-ubuntu-250`) declaratively in `main.tf`.
+> - Isolated Phase 2 live deployment (`terraform apply`) behind least-privilege **PVE API token** injection via environment variables.
 
-## 3. Methodology & Execution
-1. **Repository & Tooling Setup:**
-   * Configured official HashiCorp apt repository and GPG key keyring (`hashicorp-archive-keyring.gpg`) to resolve package installation issues.
-   * Initialized standard workspace structure under `~/terraform-proxmox`.
+---
 
-2. **Declarative Architecture (`main.tf`):**
-   * Configured `telmate/proxmox` provider targeting the production PVE REST API endpoint.
-   * Defined container resource `proxmox_lxc.ubuntu_container`:
-     * **VMID & Hostname:** `250` / `ct-ubuntu-250`
-     * **OS Image:** Ubuntu 22.04 standard template (`local:vztmpl/ubuntu-22.04-standard_22.04-1_amd64.tar.zst`)
-     * **Container Isolation:** Unprivileged mode (`unprivileged = true`) for security hardening
-     * **Disk Allocation:** 8 GB volume provisioned on the `local-lld` storage pool
-     * **Networking:** Interface `eth0` bridged to `vmbr0` with dynamic IPv4 (DHCP) assignment
+## 🕸️ IaC Provisioning Pipeline
 
-3. **Validation & Pre-Deployment Workflow:**
-   * Executed `terraform init`: Successfully initialized workspace and downloaded provider plugin (`telmate/proxmox v3.0.1-rc6`) into `.terraform.lock.hcl`.
+```mermaid
+flowchart LR
+    Code["📄 main.tf<br/>telmate/proxmox v3.0.1-rc6"] -->|"terraform init"| Lock["🔒 .terraform.lock.hcl<br/>(Phase 1 Complete)"]
+    Lock -->|"terraform plan"| Auth{"🔑 PVE API Auth<br/>HTTP 401 Blocker"}
+    Auth -->|"Export PM_API_TOKEN_*"| Apply["🚀 terraform apply<br/>ct-ubuntu-250 (Phase 2)"]
+```
 
-## 4. Results & Artifacts
-* **Pre-Deployment Status:** Phase 1 complete. Lockfile successfully generated and provider dependencies cached.
-* **Execution Blocker (Pending Live Deployment):** `terraform plan` returned HTTP 401 (`Authentication failed`).
-  * **Root Cause Analysis:** `pm_api_token_id` and `pm_api_token_secret` attributes in `main.tf` contain placeholder/dummy values. Live resource instantiation (`terraform apply`) is on hold pending API authentication.
+---
 
-## 5. Lessons Learned & Troubleshooting
-* **Scope Definition:** Phase 1 establishes the declarative base and security baseline. Actual container provisioning (Phase 2) is blocked until credential resolution.
-* **Credential Hygiene:** API secrets must never be hardcoded in `main.tf`. Credentials should be injected via environment variables (`PM_API_TOKEN_ID`, `PM_API_TOKEN_SECRET`) or encrypted `.tfvars` files ignored by version control.
-* **Next Steps for Phase 2 Live Deployment:**
-  1. Generate scoped PVE API token following Least Privilege access principles.
-  2. Export API tokens into local environment variables or `terraform.tfvars`.
-  3. Execute `terraform plan` followed by `terraform apply` to achieve state deployment.
+## 🛠️ Environment
+
+| Component | Details |
+| :--- | :--- |
+| **Control Host** | `docker-dashboard` VM (Debian/Ubuntu) |
+| **IaC Engine** | Terraform (HashiCorp official apt repo + GPG keyring) |
+| **Target Endpoint** | `https://pve.homelab.example.com:8006/api2/json` |
+| **Provider** | `telmate/proxmox` (`v3.0.1-rc6`) |
+| **Target LXC** | `ct-ubuntu-250` (VMID `250`, `unprivileged = true`, 8 GB on `local-lvm`, `vmbr0` DHCP) |
+
+---
+
+## 🚀 Implementation Steps
+
+1. **Tooling Setup:** Installed Terraform via the official HashiCorp GPG keyring (`hashicorp-archive-keyring.gpg`) and initialized `~/terraform-proxmox`.
+2. **Declarative Configuration (`main.tf`):** Configured `telmate/proxmox` with strict TLS and defined `proxmox_lxc.ubuntu_container` (`unprivileged = true` for container isolation).
+3. **Provider Initialization:** Ran `terraform init`, caching `telmate/proxmox v3.0.1-rc6` into `.terraform.lock.hcl`.
+
+### Reference `main.tf` Structure (Sanitized)
+
+```hcl
+terraform {
+  required_providers {
+    proxmox = {
+      source  = "telmate/proxmox"
+      version = "3.0.1-rc6"
+    }
+  }
+}
+
+provider "proxmox" {
+  pm_api_url = "https://pve.homelab.example.com:8006/api2/json"
+  # Credentials injected via PM_API_TOKEN_ID / PM_API_TOKEN_SECRET env vars
+}
+
+resource "proxmox_lxc" "ubuntu_container" {
+  target_node  = "pve"
+  vmid         = 250
+  hostname     = "ct-ubuntu-250"
+  ostemplate   = "local:vztmpl/ubuntu-22.04-standard_22.04-1_amd64.tar.zst"
+  unprivileged = true
+
+  rootfs {
+    storage = "local-lvm"
+    size    = "8G"
+  }
+
+  network {
+    name   = "eth0"
+    bridge = "vmbr0"
+    ip     = "dhcp"
+  }
+}
+```
+
+---
+
+## 🐛 Troubleshooting & Pitfalls
+
+| Issue | Root Cause | Resolution |
+| :--- | :--- | :--- |
+| `terraform plan` failed with `HTTP 401 (Authentication failed)` | Placeholder values used for `pm_api_token_id` and `pm_api_token_secret` | Phase 2 pending: generate scoped PVE API token and inject via `PM_API_TOKEN_ID` / `PM_API_TOKEN_SECRET` |
+
+---
+
+## 📌 Key Takeaways
+
+* **Credential Hygiene:** Never hardcode API secrets in `main.tf`; always use environment variables or gitignored `.tfvars` files.
+* **End-to-End TLS:** Leveraging Lab 04's Let's Encrypt certificate allows Terraform to communicate with Proxmox without disabling TLS verification.
+
+---
+[← Back to Homelab Experiments](../README.md)

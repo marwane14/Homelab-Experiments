@@ -1,17 +1,12 @@
 # 📝 Cybersecurity Writeups & Research
 
-## Overview
-This directory is the central knowledge base for practical cybersecurity research. It is divided into distinct operational categories to separate external vulnerabilities challenges, internal infrastructure testing, and custom development.
+Central knowledge base for practical homelab engineering, defensive tuning, and upcoming offensive/custom security research.
 
-## Research Categories
+| Category | Status | Description | Link |
+| :--- | :---: | :--- | :--- |
+| **Homelab Experiments** | ![6 Labs](https://img.shields.io/badge/Labs-6_Published-brightgreen?style=flat-square) | Network segmentation, VPNs, PKI/TLS, Terraform IaC, and Wazuh SIEM integration | [`./Homelab-Experiments/`](./Homelab-Experiments/README.md) |
+| **CTF Walkthroughs** | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) | Step-by-step exploitation &amp; privilege escalation reports | [`./CTF-Walkthroughs/`](./CTF-Walkthroughs/README.md) |
+| **Custom Projects** | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) | Self-developed security tooling and simulation environments | [`./Custom-Projects/`](./Custom-Projects/README.md) |
 
-* 🚩 **[CTF-Walkthroughs](./CTF-Walkthroughs/):** Step-by-step methodologies, exploit analysis, and privilege escalation techniques for capture-the-flag challenges.
-* 🧪 **[Homelab-Experiments](./Homelab-Experiments/):** Offensive and defensive tests conducted directly on the local architecture (e.g., IPS tuning, network isolation bypasses, traffic analysis).
-* 🛠️ **[Custom-Projects](./Custom-Projects/):** Documentation and technical logs for self-developed security tools, scripts, and simulation environments.
-
-## Documentation Standard
-To maintain technical rigor, all reports follow a standardized layout:
-1. **Context & Objective:** What is the target and the goal?
-2. **Environment:** Tools utilized and target specifications.
-3. **Execution:** Verifiable shell commands, scripts, and raw outputs.
-4. **Key Takeaways:** Root cause analysis, remediation strategies, or lessons learned.
+---
+[← Back to Repository Root](../README.md)

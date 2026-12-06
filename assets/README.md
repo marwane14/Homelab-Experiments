@@ -1,14 +1,20 @@
 # 🎨 Documentation Assets & Media
 
-## Overview
-This directory is the centralized storage for static visual resources, network diagrams, architecture schemes, and media assets used across the repository's documentation. 
+Centralized storage for sanitized screenshots, hardware photos, and architecture diagrams used across the repository.
 
-## Media Guidelines
-To maintain a professional, fast-loading, and clean repository, all uploaded media must adhere to the following standards:
+## 📸 Asset Inventory
 
-1. **Optimization & Scaling:** Images and screenshots must be compressed/resized before being committed to prevent repository bloat (recommended formats: optimized `.png` or `.jpg`).
-2. **Naming Convention:** Use clear, lowercase, kebab-case naming structures (e.g., `malware-execution-flow.png`, `active-directory-map.jpg`).
-3. **Data Sanitization:** Ensure no sensitive information (such as external public IPs, plaintext API keys, or personal credentials) is visible in the captured media.
+| File | Description | Used In |
+| :--- | :--- | :--- |
+| [`homelab-rack.jpg`](./homelab-rack.jpg) | Physical mini-rack (Protectli, Proxmox Mini PC, Switch, NAS) | [Root README](../README.md), [Infrastructure](../infrastructure/README.md) |
+| [`opnsense-dashboard-vlans.jpg`](./opnsense-dashboard-vlans.jpg) | Sanitized OPNsense VLAN &amp; firewall policy dashboard | [Root README](../README.md), [Lab 01](../writeups/Homelab-Experiments/01-OPNsense-VLAN-Segmentation-DHCP-Migration/README.md) |
+| [`wireguard-wol-flow.jpg`](./wireguard-wol-flow.jpg) | WireGuard + Wake-on-LAN remote mobility flow | [Lab 03](../writeups/Homelab-Experiments/03-WireGuard-Full-Tunnel-WoL/README.md) |
+
+## 📋 Media Standards
+
+1. **Optimization:** Compress images before committing to avoid repository bloat.
+2. **Naming:** Use lowercase `kebab-case` filenames.
+3. **OPSEC:** Sanitize all public IPs, hostnames, API keys, and credentials before committing.
 
 ---
-> 🔒 **Git Enforcement:** Media files in this directory are strictly monitored via `.gitignore` exceptions to ensure only validated documentation assets are tracked.
+[← Back to Repository Root](../README.md)

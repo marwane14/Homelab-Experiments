@@ -220,6 +220,10 @@ id_ed25519*
 
 # EXCEPTIONS : Autoriser les images utiles dans les bons dossiers
 !infrastructure/networks/*.png
+!assets/*.png
+!assets/*.jpg
+!assets/*.jpeg
+!assets/*.svg
 !writeups/**/assets/*.png
 !writeups/**/assets/*.jpg
 
@@ -239,3 +243,10 @@ config.xml
 *.vmdk
 *.vdi
 *.qcow2
+
+# Terraform / IaC
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example

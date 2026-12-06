@@ -1,58 +1,96 @@
-# 🛡️ Homelab & Cybersecurity Research Environment
+<div align="center">
 
+# 🛡️ Homelab & DevSecOps Security Lab
 
-## Overview
+**Hands-on cybersecurity, network segmentation, SIEM detection, and Infrastructure-as-Code engineering on bare-metal hardware.**
 
-This repository serves as the operational blueprint and research log for a hybrid cybersecurity homelab. Designed to bridge the gap between theoretical concepts and practical execution, this environment is built to simulate real-world attack vectors, engineer robust defensive architectures, and validate security postures through continuous testing.
+![OPNsense](https://img.shields.io/badge/OPNsense-D94F00?style=for-the-badge&logo=opnsense&logoColor=white)
+![Proxmox VE](https://img.shields.io/badge/Proxmox_VE-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
+![Wazuh SIEM](https://img.shields.io/badge/Wazuh_SIEM-005571?style=for-the-badge&logo=wazuh&logoColor=white)
+![Suricata IDS](https://img.shields.io/badge/Suricata_IDS-E33B2B?style=for-the-badge&logo=suricata&logoColor=white)
+![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white)
+![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=for-the-badge&logo=tailscale&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
 
-
----
-
-
-## Architecture & Stack
-
-The infrastructure enforces a strict Zero Trust network model, leveraging a combination of bare-metal appliances and virtualized environments to ensure complete isolation and high-fidelity traffic analysis.
-
-
-### Edge & Physical Layer
-
-* **Perimeter Security:** Protectli Vault running OPNsense (IDS/IPS, deep packet inspection, and stateful firewalling).
-
-* **Network Segmentation:** 802.1Q VLAN tagging via a managed switch for isolated operational zones.
-
-* **Compute Node:** Dedicated bare-metal hypervisor (Proxmox VE) optimized for secure, isolated workload execution.
-
-
-### Virtualized Operations
-
-* **Offensive Operations:** Kali Linux and custom attack environments.
-
-* **Enterprise Infrastructure:** Active Directory domains, Linux server deployments, and containerized services (Docker).
-
-* **Testing Grounds:** Ephemeral vulnerable targets and CTF simulation environments.
-
+</div>
 
 ---
 
+## 📸 Visual Lab Showcase
 
-## Repository Navigation
-
-* 🕸️ **[`/infrastructure`](./infrastructure/)**: Network topology diagrams, firewall routing logic, and hypervisor resource allocation strategies.
-
-* 📝 **[`/writeups`](./writeups/)**: Post-mortem reports on vulnerability exploitation, CTF methodologies, and defensive tuning.
-
-* ⌨️ **[`/scripts`](./scripts/)**: Custom Python and Bash utilities for environment automation, log parsing, and security tooling.
-
-* 🎨 **[`/assets`](./assets/)**: Centralized media storage, topology diagrams, and documentation graphics.
-
+<table>
+  <tr>
+    <td width="45%" align="center">
+      <img src="./assets/homelab-rack.jpg" alt="Physical Homelab Mini-Rack" width="100%"/>
+      <br/>
+      <sub><b>Physical Mini-Rack:</b> Protectli Vault (OPNsense), Proxmox Mini PC, Managed Switch &amp; NAS</sub>
+    </td>
+    <td width="55%" align="center">
+      <img src="./assets/opnsense-dashboard-vlans.jpg" alt="OPNsense Segmented VLAN Dashboard" width="100%"/>
+      <br/>
+      <sub><b>OPNsense Live Telemetry:</b> Segmented VLANs (<code>VLAN_SERVEURS</code>, <code>VLAN_PERSONNEL</code>, <code>LAN</code>, <code>WAN</code>) &amp; firewall policy stats</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
+## 🎯 What I Practice & Learn
 
-## Strategic Objectives
+| Domain | Stack &amp; Tools | Practical Skills &amp; MITRE ATT&amp;CK Alignment | Lab |
+| :--- | :--- | :--- | :--- |
+| **Network Security &amp; Segmentation** | OPNsense, 802.1Q Switch, ISC DHCPv4 | Zero-Trust VLAN isolation, Default Deny policies, DHCP troubleshooting (`TA0008` Lateral Movement mitigation) | [Lab 01](./writeups/Homelab-Experiments/01-OPNsense-VLAN-Segmentation-DHCP-Migration/README.md) |
+| **SIEM &amp; Threat Detection** | Wazuh v4.14.9, OpenSearch, Docker, Suricata | Containerized SIEM ops, internal PKI/TLS chain debugging, `tcpdump` packet inspection, `eve.json` &amp; Syslog (`UDP/514`) ingestion | [Lab 06](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) |
+| **PKI &amp; Automated TLS** | Let's Encrypt ACME, Cloudflare DNS-01, Unbound | Scoped RBAC API tokens, zero-WAN-exposure HTTPS, Split-Horizon DNS (`T1557` MITM mitigation) | [Lab 04](./writeups/Homelab-Experiments/04-Proxmox-ACME-TLS-Cloudflare/README.md) |
+| **Zero-Trust Remote Access** | WireGuard, Tailscale, Wake-on-LAN, Wayland RDP | Double-NAT traversal, Hybrid Outbound NAT, overlay mesh vs port exposure (`T1133` / `T1572`) | [Lab 02](./writeups/Homelab-Experiments/02-Secure-Remote-Desktop-Tailscale/README.md) · [Lab 03](./writeups/Homelab-Experiments/03-WireGuard-Full-Tunnel-WoL/README.md) |
+| **Infrastructure as Code** | Terraform, `telmate/proxmox`, LXC | Declarative unprivileged LXC provisioning, strict API TLS verification, secret hygiene (`TA0042` / `T1078`) | [Lab 05](./writeups/Homelab-Experiments/05-Terraform-Proxmox-LXC/README.md) |
 
-* **Offensive Engineering:** Execute advanced reconnaissance, map attack surfaces, and develop reliable exploitation methodologies.
+---
 
-* **Defensive Hardening:** Design strictly segmented networks, tune intrusion detection systems, and implement robust access controls.
+## 🕸️ Architecture Overview
 
-* **Continuous Automation:** Streamline lab provisioning and operationalize security monitoring routines.
+```mermaid
+flowchart TB
+    Remote["🌍 Remote Client<br/>WireGuard (10.8.0.2) / Tailscale"] -->|"UDP/51820 (Encrypted)"| ISP["📡 ISP Router<br/>Double NAT (192.168.1.1)"]
+    ISP -->|"WAN (192.168.1.15)"| OPN["🔥 Protectli Vault — OPNsense<br/>Firewall · Suricata IDS · Unbound DNS · Wazuh Agent v4.14.9"]
+    OPN -->|"802.1Q Trunk"| SW["🔀 Managed Switch"]
+
+    SW -->|"VLAN 10 · 192.168.10.0/24"| SRV["🖥️ VLAN_SERVEURS<br/>Proxmox VE (192.168.10.10) · NAS<br/>Docker VM (Wazuh SIEM + Nginx Proxy Manager)<br/>Terraform LXC"]
+    SW -->|"VLAN 20 · 192.168.20.0/24"| PERS["💻 VLAN_PERSONNEL<br/>Arch Linux Workstation<br/>Wayland RDP (Tailscale) · Wake-on-LAN"]
+    SW -->|"LAN · 192.168.196.0/24"| MGMT["🛡️ LAN Management<br/>Admin Access"]
+
+    OPN -.->|"Syslog UDP/514 + Suricata eve.json"| SRV
+
+    style OPN fill:#d94f00,color:#fff,stroke:#9a3700
+    style SRV fill:#005571,color:#fff,stroke:#00384b
+    style PERS fill:#1793d1,color:#fff,stroke:#0f628c
+    style MGMT fill:#2d3748,color:#fff,stroke:#1a202c
+    style Remote fill:#88171a,color:#fff,stroke:#5c0f11
+```
+
+---
+
+## 🧪 Lab Writeups
+
+| # | Experiment | Status | Key Stack | Summary |
+| :---: | :--- | :---: | :--- | :--- |
+| **01** | [OPNsense VLAN Segmentation &amp; DHCP Migration](./writeups/Homelab-Experiments/01-OPNsense-VLAN-Segmentation-DHCP-Migration/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `OPNsense` `802.1Q` `ISC DHCPv4` | Isolated Proxmox &amp; personal traffic into strict VLANs; resolved KEA DHCPv4 lease failures. |
+| **02** | [Secure Linux Remote Desktop via Tailscale](./writeups/Homelab-Experiments/02-Secure-Remote-Desktop-Tailscale/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Tailscale` `Wayland` `RDP` | Enabled remote Wayland desktop without exposing `3389/TCP` or breaking VLAN isolation. |
+| **03** | [WireGuard Full-Tunnel VPN &amp; Wake-on-LAN](./writeups/Homelab-Experiments/03-WireGuard-Full-Tunnel-WoL/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `WireGuard` `OPNsense` `Unbound` `WoL` | Full-tunnel VPN through Double NAT with Split-DNS and on-demand workstation wake-up. |
+| **04** | [Proxmox VE Automated TLS via Cloudflare](./writeups/Homelab-Experiments/04-Proxmox-ACME-TLS-Cloudflare/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Proxmox VE` `ACME` `Cloudflare` | Automated Let's Encrypt DNS-01 TLS certificates for Proxmox with zero open WAN ports. |
+| **05** | [Proxmox LXC Automation with Terraform](./writeups/Homelab-Experiments/05-Terraform-Proxmox-LXC/README.md) | ![WIP](https://img.shields.io/badge/Status-Phase_1_Done-yellow?style=flat-square) | `Terraform` `Proxmox API` `LXC` | Declarative unprivileged Ubuntu 22.04 LXC setup with strict TLS; Phase 2 awaiting API token. |
+| **06** | [Wazuh SIEM + OPNsense &amp; Suricata Integration](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Wazuh` `OpenSearch` `Suricata` `Docker` | Containerized SIEM ingesting OPNsense &amp; Suricata logs; full PKI, disk, and `tcpdump` debug. |
+
+---
+
+## 📂 Repository Structure
+
+| Directory | Purpose |
+| :--- | :--- |
+| [`./infrastructure/`](./infrastructure/README.md) | Hardware inventory, network topology, VLAN allocation, and Proxmox VE configuration notes |
+| [`./writeups/`](./writeups/README.md) | Technical lab reports, CTF walkthroughs (planned), and custom security projects (planned) |
+| [`./scripts/`](./scripts/README.md) | Bash and Python automation utilities |
+| [`./assets/`](./assets/README.md) | Sanitized screenshots, rack photos, and architecture diagrams |

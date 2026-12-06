@@ -1,9 +1,15 @@
-# 🧪 Homelab Offensive & Defensive Testing
+# 🧪 Homelab Experiments
 
-## Overview
-This directory logs empirical security research conducted directly against the local homelab infrastructure. It acts as a laboratory for testing defensive controls, evaluating firewall mechanics, and identifying misconfigurations.
+Empirical security engineering, infrastructure hardening, and SIEM/IDS integration labs.
 
-## Focus Areas
-* **Firewall Evasion & Policy Testing:** Assessing OPNsense rule efficiency and validating inter-vlan blocks.
-* **IDS/IPS Tuning:** Triggering and filtering alerts (Suricata/Snort) to optimize signal-to-noise ratio against automated scanning tools.
-* **Traffic Analysis:** Parsing raw communication protocols to study normal baseline behavior versus anomalous network traffic.
+| # | Lab | Status | Date | Focus |
+| :---: | :--- | :---: | :---: | :--- |
+| **01** | [OPNsense VLAN Segmentation &amp; DHCP Migration](./01-OPNsense-VLAN-Segmentation-DHCP-Migration/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026-05-24 | 802.1Q VLANs, Default Deny, KEA → ISC DHCPv4 |
+| **02** | [Secure Linux Remote Desktop via Tailscale](./02-Secure-Remote-Desktop-Tailscale/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026-06-07 | Wayland RDP, Zero-Trust overlay, `T1133` |
+| **03** | [WireGuard Full-Tunnel VPN &amp; Wake-on-LAN](./03-WireGuard-Full-Tunnel-WoL/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026-07-09 | Double NAT, Hybrid Outbound NAT, Unbound Split-DNS, WoL |
+| **04** | [Proxmox VE Automated TLS via Cloudflare](./04-Proxmox-ACME-TLS-Cloudflare/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026 | Let's Encrypt DNS-01, scoped Cloudflare token, `pveproxy` |
+| **05** | [Proxmox LXC Automation with Terraform](./05-Terraform-Proxmox-LXC/README.md) | ![WIP](https://img.shields.io/badge/Phase_1_Done-yellow?style=flat-square) | 2026-11-08 | `telmate/proxmox`, strict TLS, unprivileged LXC |
+| **06** | [Wazuh SIEM + OPNsense &amp; Suricata](./06-Wazuh-SIEM-OPNsense-Suricata/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026-12-06 | Wazuh `v4.14.9` Docker, OpenSearch, PKI/TLS, `tcpdump` |
+
+---
+[← Back to Writeups](../README.md)

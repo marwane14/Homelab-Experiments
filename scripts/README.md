@@ -1,12 +1,16 @@
 # ⌨️ Automation & Utility Scripts
 
-## Overview
-This directory centralizes all automation tools and utilities developed to maintain lab availability, orchestrate deployments, and parse security metrics. The repository is strictly categorized by language to enforce clean maintenance standards.
+![Status](https://img.shields.io/badge/Status-Ready_for_Scripts-blue?style=flat-square)
 
-## Directory Structure
+Centralized automation utilities for lab maintenance, log parsing, and infrastructure orchestration.
 
-* 🐍 **[Python/](./python/)**: Advanced automation, API orchestration, data parsing, and custom security utilities.
-* 🐚 **[Bash/](./bash/)**: Low-level system administration, cron-scheduled routines, backup automation, and environment provisioning.
+| Directory | Language | Focus Areas |
+| :--- | :--- | :--- |
+| [`./bash/`](./bash/README.md) | Bash | System maintenance, encrypted config backups, ephemeral lab setup |
+| [`./python/`](./python/README.md) | Python | Proxmox/OPNsense API orchestration, log parsing, security tooling |
+
+> [!WARNING]
+> Audit any script interacting with network interfaces or firewall configurations in an isolated test environment before running it in production.
 
 ---
-> ⚠️ **Usage Note:** Any script interacting with network layers or system configurations must be audited inside an isolated testing environment before execution.
+[← Back to Repository Root](../README.md)

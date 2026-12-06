@@ -1,8 +1,10 @@
-# 🛠️ Custom Security Tools & Simulation Environments
+# 🛠️ Custom Security Projects
 
-## Overview
-This section centralizes the documentation, architecture specifications, and logs for security utilities, automation scripts, and pedagogical simulation frameworks developed natively for this environment.
+![Status](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square)
 
-## Project Index
-*(Link custom tool sub-directories below)*
-* 📂 `[Project-Name](./Project-Name/)` - Digital infection simulation platform, detailing malware propagation logic and defensive detection baselines.
+Documentation and technical logs for self-developed security utilities, automation frameworks, and simulation environments.
+
+*(No custom projects published yet.)*
+
+---
+[← Back to Writeups](../README.md)
