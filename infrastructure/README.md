@@ -15,8 +15,8 @@ Foundational hardware, network segmentation, and virtualization layers powering 
 | Layer | Component | Role |
 | :--- | :--- | :--- |
 | **Perimeter Firewall** | Protectli Vault (OPNsense) | Routing, stateful firewalling, Suricata IDS, Unbound Split-DNS, WireGuard VPN, Wazuh Agent |
-| **Switching** | Managed L2 Switch | IEEE 802.1Q VLAN trunking and physical port isolation |
-| **Hypervisor** | Mini PC (Proxmox VE 8.x) | Hosts Ubuntu Docker VM (Wazuh SIEM, Nginx Proxy Manager), Kali/Debian VMs, and Terraform LXCs |
+| **Switching** | NETGEAR GS308Ev4 (Managed L2 Switch) | Advanced IEEE 802.1Q VLAN trunking (VLANs `1`, `10`, `20`, `30`) and hybrid port isolation |
+| **Hypervisor** | Mini PC (Proxmox VE 9.3) | Hosts `VLAN_SERVEURS` VMs (Wazuh SIEM, Docker Dashboard, Terraform LXCs) and isolated `VLAN_LAB` KVM sandbox (`illusion-lab`) |
 | **Storage** | Dedicated NAS | Shared backups and media/lab storage on `VLAN_SERVEURS` |
 
 ---
