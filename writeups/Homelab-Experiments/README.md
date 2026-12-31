@@ -10,6 +10,7 @@ Empirical security engineering, infrastructure hardening, and SIEM/IDS integrati
 | **04** | [Proxmox VE Automated TLS via Cloudflare](./04-Proxmox-ACME-TLS-Cloudflare/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026 | Let's Encrypt DNS-01, scoped Cloudflare token, `pveproxy` |
 | **05** | [Proxmox LXC Automation with Terraform](./05-Terraform-Proxmox-LXC/README.md) | ![WIP](https://img.shields.io/badge/Phase_1_Done-yellow?style=flat-square) | 2026-11-08 | `telmate/proxmox`, strict TLS, unprivileged LXC |
 | **06** | [Wazuh SIEM + OPNsense &amp; Suricata](./06-Wazuh-SIEM-OPNsense-Suricata/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026-12-06 | Wazuh `v4.14.9` Docker, OpenSearch, PKI/TLS, `tcpdump` |
+| **07** | [Isolated `VLAN_LAB` Rootkit Sandbox &amp; Wazuh Alerting](./07-VLAN-LAB-Rootkit-Sandbox-Wazuh/README.md) | ![Done](https://img.shields.io/badge/Completed-brightgreen?style=flat-square) | 2026-12-31 | VLAN `30`, GS308Ev4, Proxmox `vmbr0` `vlan-aware`, rule `100101` |
 
 ---
 [← Back to Writeups](../README.md)

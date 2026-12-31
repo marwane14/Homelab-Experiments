@@ -14,6 +14,8 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![eBPF](https://img.shields.io/badge/eBPF_(Aya)-F59E0B?style=for-the-badge&logo=linux&logoColor=white)
 
 </div>
 
@@ -54,8 +56,9 @@
 
 | Domain | Stack &amp; Tools | Practical Skills &amp; MITRE ATT&amp;CK Alignment | Lab |
 | :--- | :--- | :--- | :--- |
-| **Network Security &amp; Segmentation** | OPNsense, 802.1Q Switch, ISC DHCPv4 | Zero-Trust VLAN isolation, Default Deny policies, DHCP troubleshooting (`TA0008` Lateral Movement mitigation) | [Lab 01](./writeups/Homelab-Experiments/01-OPNsense-VLAN-Segmentation-DHCP-Migration/README.md) |
-| **SIEM &amp; Threat Detection** | Wazuh v4.14.9, OpenSearch, Docker, Suricata | Containerized SIEM ops, internal PKI/TLS chain debugging, `tcpdump` packet inspection, `eve.json` &amp; Syslog (`UDP/514`) ingestion | [Lab 06](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) |
+| **Network Security &amp; Segmentation** | OPNsense, NETGEAR GS308Ev4, ISC DHCPv4 | Zero-Trust VLAN isolation, Default Deny policies, hybrid 802.1Q trunking (`TA0008` Lateral Movement mitigation) | [Lab 01](./writeups/Homelab-Experiments/01-OPNsense-VLAN-Segmentation-DHCP-Migration/README.md) · [Lab 07](./writeups/Homelab-Experiments/07-VLAN-LAB-Rootkit-Sandbox-Wazuh/README.md) |
+| **SIEM &amp; Threat Detection** | Wazuh v4.14.9, OpenSearch, Docker, Suricata | Containerized SIEM ops, internal PKI/TLS chain debugging, `tcpdump` inspection, custom rules `100100`/`100101` | [Lab 06](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) · [Lab 07](./writeups/Homelab-Experiments/07-VLAN-LAB-Rootkit-Sandbox-Wazuh/README.md) |
+| **Rootkit Detection &amp; Isolated Lab** | Rust, eBPF (Aya), KVM (`VLAN_LAB`), Wazuh | Safe kernel telemetry, isolated sandbox snapshot/rollback, NDJSON alerting (`T1014` Rootkit) | [Lab 07](./writeups/Homelab-Experiments/07-VLAN-LAB-Rootkit-Sandbox-Wazuh/README.md) · [Project 01](./writeups/Custom-Projects/01-Illusion-Rootkit-Detector/README.md) |
 | **PKI &amp; Automated TLS** | Let's Encrypt ACME, Cloudflare DNS-01, Unbound | Scoped RBAC API tokens, zero-WAN-exposure HTTPS, Split-Horizon DNS (`T1557` MITM mitigation) | [Lab 04](./writeups/Homelab-Experiments/04-Proxmox-ACME-TLS-Cloudflare/README.md) |
 | **Zero-Trust Remote Access** | WireGuard, Tailscale, Wake-on-LAN, Wayland RDP | Double-NAT traversal, Hybrid Outbound NAT, overlay mesh vs port exposure (`T1133` / `T1572`) | [Lab 02](./writeups/Homelab-Experiments/02-Secure-Remote-Desktop-Tailscale/README.md) · [Lab 03](./writeups/Homelab-Experiments/03-WireGuard-Full-Tunnel-WoL/README.md) |
 | **Infrastructure as Code** | Terraform, `telmate/proxmox`, LXC | Declarative unprivileged LXC provisioning, strict API TLS verification, secret hygiene (`TA0042` / `T1078`) | [Lab 05](./writeups/Homelab-Experiments/05-Terraform-Proxmox-LXC/README.md) |
@@ -68,17 +71,21 @@
 flowchart TB
     Remote["🌍 Remote Client<br/>WireGuard (10.8.0.2) / Tailscale"] -->|"UDP/51820 (Encrypted)"| ISP["📡 ISP Router<br/>Double NAT (192.168.1.1)"]
     ISP -->|"WAN (192.168.1.15)"| OPN["🔥 Protectli Vault — OPNsense<br/>Firewall · Suricata IDS · Unbound DNS · Wazuh Agent v4.14.9"]
-    OPN -->|"802.1Q Trunk"| SW["🔀 Managed Switch"]
+    OPN -->|"802.1Q Trunk"| SW["🔀 NETGEAR GS308Ev4<br/>(802.1Q Managed Switch)"]
 
-    SW -->|"VLAN 10 · 192.168.10.0/24"| SRV["🖥️ VLAN_SERVEURS<br/>Proxmox VE (192.168.10.10) · NAS<br/>Docker VM (Wazuh SIEM + Nginx Proxy Manager)<br/>Terraform LXC"]
-    SW -->|"VLAN 20 · 192.168.20.0/24"| PERS["💻 VLAN_PERSONNEL<br/>Arch Linux Workstation<br/>Wayland RDP (Tailscale) · Wake-on-LAN"]
+    SW -->|"VLAN 10 · 192.168.10.0/24"| SRV["🖥️ VLAN_SERVEURS<br/>Proxmox VE 9.3 (192.168.10.10) · NAS<br/>Wazuh SIEM (192.168.10.16) · Docker Dashboard"]
+    SW -->|"VLAN 20 · 192.168.20.0/24"| PERS["💻 VLAN_PERSONNEL<br/>Arch Linux Workstation (192.168.20.10)<br/>Wayland RDP (Tailscale) · Wake-on-LAN"]
+    SW -->|"VLAN 30 · 192.168.30.0/24"| LAB["🧪 VLAN_LAB (Isolated Sandbox)<br/>Ubuntu 24.04 KVM · illusion-lab (192.168.30.10)<br/>Rust / eBPF Rootkit Detector"]
     SW -->|"LAN · 192.168.196.0/24"| MGMT["🛡️ LAN Management<br/>Admin Access"]
 
     OPN -.->|"Syslog UDP/514 + Suricata eve.json"| SRV
+    LAB -.->|"Wazuh Agent TCP/1514-1515"| SRV
+    PERS -.->|"Admin SSH TCP/22"| LAB
 
     style OPN fill:#d94f00,color:#fff,stroke:#9a3700
     style SRV fill:#005571,color:#fff,stroke:#00384b
     style PERS fill:#1793d1,color:#fff,stroke:#0f628c
+    style LAB fill:#6b21a8,color:#fff,stroke:#4c1d95
     style MGMT fill:#2d3748,color:#fff,stroke:#1a202c
     style Remote fill:#88171a,color:#fff,stroke:#5c0f11
 ```
@@ -95,6 +102,15 @@ flowchart TB
 | **04** | [Proxmox VE Automated TLS via Cloudflare](./writeups/Homelab-Experiments/04-Proxmox-ACME-TLS-Cloudflare/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Proxmox VE` `ACME` `Cloudflare` | Automated Let's Encrypt DNS-01 TLS certificates for Proxmox with zero open WAN ports. |
 | **05** | [Proxmox LXC Automation with Terraform](./writeups/Homelab-Experiments/05-Terraform-Proxmox-LXC/README.md) | ![WIP](https://img.shields.io/badge/Status-Phase_1_Done-yellow?style=flat-square) | `Terraform` `Proxmox API` `LXC` | Declarative unprivileged Ubuntu 22.04 LXC setup with strict TLS; Phase 2 awaiting API token. |
 | **06** | [Wazuh SIEM + OPNsense &amp; Suricata Integration](./writeups/Homelab-Experiments/06-Wazuh-SIEM-OPNsense-Suricata/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `Wazuh` `OpenSearch` `Suricata` `Docker` | Containerized SIEM ingesting OPNsense &amp; Suricata logs; full PKI, disk, and `tcpdump` debug. |
+| **07** | [Isolated `VLAN_LAB` Rootkit Sandbox &amp; Wazuh Alerting](./writeups/Homelab-Experiments/07-VLAN-LAB-Rootkit-Sandbox-Wazuh/README.md) | ![Done](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square) | `OPNsense` `GS308Ev4` `Proxmox 9.3` `Wazuh` | Dedicated `VLAN 30` KVM sandbox with `vmbr0` `vlan-aware`, strict `RFC1918` isolation &amp; rule `100101` verified. |
+
+---
+
+## 🛠️ Custom Security Projects
+
+| # | Project | Status | Stack | Summary |
+| :---: | :--- | :---: | :--- | :--- |
+| **01** | [Illusion — Linux Rootkit &amp; Anomaly Detector (V1)](./writeups/Custom-Projects/01-Illusion-Rootkit-Detector/README.md) | ![WIP](https://img.shields.io/badge/Status-In_Progress_(V1)-yellow?style=flat-square) | `Rust` `eBPF (Aya)` `Wazuh` `KVM` | 3-person student detector (`illusion-rootkit-detector`, private): Aya eBPF probe, cross-view plan &amp; live `VLAN_LAB` + Wazuh pipeline. |
 
 ---
 
@@ -117,6 +133,6 @@ flowchart TB
 | Directory | Purpose |
 | :--- | :--- |
 | [`./infrastructure/`](./infrastructure/README.md) | Hardware inventory, network topology, VLAN allocation, and Proxmox VE configuration notes |
-| [`./writeups/`](./writeups/README.md) | Technical lab reports, CTF walkthroughs (planned), and custom security projects (planned) |
+| [`./writeups/`](./writeups/README.md) | Technical lab reports, custom security projects (`Illusion`), and CTF walkthroughs (planned) |
 | [`./scripts/`](./scripts/README.md) | 3 ready-to-use Bash &amp; Python automation utilities (healthcheck, Docker/Wazuh maintenance, Suricata parser) |
 | [`./assets/`](./assets/README.md) | Sanitized screenshots, rack photos, and architecture diagrams |
